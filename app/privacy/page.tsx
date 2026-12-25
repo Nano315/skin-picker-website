@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="Privacy & legal notice"
       intro="Skin Picker has no accounts, no profiles, no advertising. This page says what the app, the website and the rooms server each handle, and what none of them do."
-      updatedLabel="Last updated 6 August 2026"
+      updatedLabel="Last updated 25 December 2026"
     >
       <h2>The desktop app</h2>
       <p>
@@ -56,14 +56,22 @@ export default function PrivacyPage() {
 
       <h2>The rooms server</h2>
       <p>
-        The premade rooms feature is the only part that involves a server, and it
-        only runs while you are actually in a room.
+        Rooms and invitations are the only part that involves this server. The app
+        connects to it while it is open and League is running, so that your
+        friends can see you&apos;re there and invite you.
       </p>
       <ul>
         <li>
           <strong>Nothing is stored in a database, because there isn&apos;t one.</strong>{" "}
           Room state lives in the server&apos;s memory and disappears when the
           room closes or the server restarts.
+        </li>
+        <li>
+          While you&apos;re connected, the server holds your summoner name, your
+          account identifier (PUUID), those of your League friends and, when
+          you&apos;re in a League lobby, those of its players. That is how it
+          tells you which of them have Skin Picker open. All of it is dropped as
+          soon as you disconnect.
         </li>
         <li>
           While a room is open, the server holds what you volunteer to share with
@@ -82,7 +90,8 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        If you never open or join a room, the server never hears from you at all.
+        If you never open or join a room, the server never learns anything about
+        your skins.
       </p>
 
       <h2>This website</h2>

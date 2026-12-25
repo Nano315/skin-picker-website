@@ -128,6 +128,20 @@ async function fetchVirusTotalReport(
   }
 }
 
+/** Appel a l'API GitHub, garde dix minutes en cache. */
+function fetchGitHub(url: string): Promise<Response> {
+  return fetch(url, {
+    headers: {
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(process.env.GITHUB_TOKEN
+        ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+        : {}),
+    },
+    next: { revalidate: 600 },
+  });
+}
+
 /**
  * Fetch the latest non-prerelease release from GitHub.
  * The `/releases/latest` endpoint already excludes prereleases and drafts.
@@ -149,16 +163,7 @@ export async function fetchLatestRelease(): Promise<ReleaseInfo> {
   };
 
   try {
-    const res = await fetch(RELEASE_URL, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        ...(process.env.GITHUB_TOKEN
-          ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
-          : {}),
-      },
-      next: { revalidate: 600 },
-    });
+    const res = await fetchGitHub(RELEASE_URL);
 
     if (!res.ok) return fallback;
 
@@ -183,6 +188,30 @@ export async function fetchLatestRelease(): Promise<ReleaseInfo> {
       sha256,
       virusTotal,
     };
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Installeur de la derniere beta, pour les invitations envoyees par l'app beta.
+ * `/releases/latest` l'ignore : il faut la chercher dans la liste.
+ */
+export async function fetchBetaDownloadUrl(): Promise<string> {
+  const fallback = `https://github.com/${REPO}/releases`;
+  try {
+    const res = await fetchGitHub(
+      `https://api.github.com/repos/${REPO}/releases?per_page=30`
+    );
+    if (!res.ok) return fallback;
+
+    const releases = (await res.json()) as GhRelease[];
+    const beta = releases.find(
+      (r) => r.prerelease && !r.draft && r.tag_name.includes("-beta")
+    );
+    return (
+      pickWindowsInstaller(beta?.assets ?? [])?.browser_download_url ?? fallback
+    );
   } catch {
     return fallback;
   }

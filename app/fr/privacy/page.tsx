@@ -23,7 +23,7 @@ export default function PrivacyPageFr() {
       eyebrow="Confidentialité"
       title="Confidentialité & mentions légales"
       intro="Skin Picker n'a ni compte, ni profil, ni publicité. Cette page dit ce que traitent l'application, le site et le serveur de rooms, et ce qu'aucun des trois ne fait."
-      updatedLabel="Mis à jour le 6 août 2026"
+      updatedLabel="Mis à jour le 25 décembre 2026"
     >
       <h2>L&apos;application</h2>
       <p>
@@ -58,8 +58,9 @@ export default function PrivacyPageFr() {
 
       <h2>Le serveur de rooms</h2>
       <p>
-        La fonctionnalité de rooms premade est la seule qui implique un serveur,
-        et il n&apos;intervient que pendant que tu es effectivement dans une room.
+        Les rooms et les invitations sont la seule partie qui implique ce serveur.
+        L&apos;app s&apos;y connecte tant qu&apos;elle est ouverte et que League
+        tourne, pour que tes amis voient que tu es là et puissent t&apos;inviter.
       </p>
       <ul>
         <li>
@@ -67,6 +68,13 @@ export default function PrivacyPageFr() {
           n&apos;y en a pas.</strong> L&apos;état des rooms vit dans la mémoire du
           serveur et disparaît à la fermeture de la room ou au redémarrage du
           serveur.
+        </li>
+        <li>
+          Pendant cette connexion, le serveur détient ton nom d&apos;invocateur, ton
+          identifiant de compte (PUUID), ceux de tes amis League et, quand tu es
+          dans un salon League, ceux de ses joueurs. C&apos;est ce qui lui permet
+          de te dire lesquels ont Skin Picker ouvert. Tout est effacé dès que tu te
+          déconnectes.
         </li>
         <li>
           Pendant qu&apos;une room est ouverte, le serveur détient ce que tu
@@ -87,8 +95,8 @@ export default function PrivacyPageFr() {
         </li>
       </ul>
       <p>
-        Si tu n&apos;ouvres ni ne rejoins jamais de room, le serveur
-        n&apos;entend jamais parler de toi.
+        Si tu n&apos;ouvres ni ne rejoins jamais de room, le serveur n&apos;apprend
+        jamais rien de tes skins.
       </p>
 
       <h2>Ce site</h2>
